@@ -108,19 +108,19 @@ poly_type = ScaledPolynomials.BernsteinSymPoly{visnir_bernstein_N , Float64}
 # ╔═╡ c2d0dba6-ebd7-42f9-b417-1bbda8298299
 
 
-# ╔═╡ 7c9f849d-73ef-4d9c-b2be-2e706d5652ca
-md"""
-VIS-NIR mearge range,  μm
-
-$(@bind visnir_merge_range RangeSlider(0.1:1e-3:4 , default = 0.9:1e-3:2.0))
-
-"""
-
 # ╔═╡ 1248e540-255a-4669-b50b-dad0a2a9afe4
 md"""
 VIS-NIR merge plot x_range,  μm
 
 $(@bind visnir_x_merge_range RangeSlider(0.1:1e-2:5 , default= 1.5:1e-2:1.9))
+
+"""
+
+# ╔═╡ 7c9f849d-73ef-4d9c-b2be-2e706d5652ca
+md"""
+VIS-NIR mearge range,  μm
+
+$(@bind visnir_merge_range RangeSlider(0.1:1e-3:4 , default = 0.9:1e-3:2.0))
 
 """
 
@@ -227,7 +227,7 @@ if is_show_folder_data && !isempty(files_to_load)
 		_d  = readdlm(joinpath(results_dir , f))
 		m = match(reg , f)
 		nm = !isnothing(m) ? String(m.match) : f
-		plot!(all_plot , _d[:,1] , _d[:,col_ind]; plot_common_args... , label = nm)
+		plot!(all_plot , _d[:,1] , _d[:,col_ind]; plot_common_args... , label = nm , linewidth = 1.5)
 	end
 	y_lbl = is_refl ? "Spectral reflectivity" : "Spectral emissivity"
 	xlims!(all_plot , extrema(x_combined_range))
@@ -479,6 +479,9 @@ begin
 	autoscale_y!(ppp_ir)
 end
 
+# ╔═╡ 149d5b66-dd83-41b2-a936-f5dad533d3a9
+plot(range(0.4 , 2.5 , 1000), vis_eth.(range(0.4 , 2.5 , 1000)))
+
 # ╔═╡ Cell order:
 # ╠═06272905-c414-4a00-9373-1e216fc08906
 # ╠═9681c7ff-7512-4d80-8eee-6af7e7597ad4
@@ -492,7 +495,7 @@ end
 # ╠═ed3276ba-7c3e-42ea-88c6-4d58fe9c1d3a
 # ╠═aec51390-534c-4493-b1f8-e139032acbc9
 # ╟─46a378b8-cf7c-49cd-8350-28b9171666d9
-# ╠═3d8ed83a-5019-4584-a7ae-0d2d59116238
+# ╟─3d8ed83a-5019-4584-a7ae-0d2d59116238
 # ╠═5991d57e-9460-4ccc-933d-929d798e16de
 # ╟─ab6c19a9-6f23-43af-be09-f0b52d3c6310
 # ╠═0130254d-8d1c-4b52-8ae7-8a2613a61f57
@@ -502,8 +505,8 @@ end
 # ╟─63f07a8a-ee1c-4490-96f0-1c01307b3b5a
 # ╟─c2d0dba6-ebd7-42f9-b417-1bbda8298299
 # ╟─2f3c7d9d-e590-4d63-943f-26ba3b6111d6
-# ╟─7c9f849d-73ef-4d9c-b2be-2e706d5652ca
 # ╟─1248e540-255a-4669-b50b-dad0a2a9afe4
+# ╟─7c9f849d-73ef-4d9c-b2be-2e706d5652ca
 # ╟─b836d439-8dfc-4354-b09b-73fead9cff9b
 # ╟─5b7357bb-5b50-4686-8c9b-a0d3f7a460ad
 # ╟─c0f01dad-85b1-434b-9537-faabde0eef43
@@ -517,7 +520,8 @@ end
 # ╠═f2f9c800-fc2f-45c6-8c46-4aca1ffe6b91
 # ╠═211282c3-9880-4ca4-ab4a-915dee464852
 # ╠═dee66082-6138-436c-b19d-3bfbd5d8ad6f
-# ╟─772e521e-51b1-428b-a6f9-857940bc427d
+# ╠═772e521e-51b1-428b-a6f9-857940bc427d
+# ╠═149d5b66-dd83-41b2-a936-f5dad533d3a9
 # ╟─66dde037-402f-4d49-adfb-cde03f2e1c0d
 # ╟─40c50676-1382-4693-8d81-15f8692a14a9
 # ╠═d4159420-ff69-4a86-aab4-75d99a7dccc4
